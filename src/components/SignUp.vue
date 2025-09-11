@@ -28,10 +28,18 @@
             </div>
           </v-col>
 
-          <!-- RIGHT SIDE: LOGIN -->
+          <!-- RIGHT SIDE: SIGNUP -->
           <v-col cols="12" md="6" class="d-flex align-center justify-center">
             <v-card class="pa-10 login-card" elevation="8" max-width="500">
               <h2 class="text-center text-success mb-6 coll">Join Us Today!</h2>
+
+              <v-text-field
+                v-model="name"
+                label="Full Name"
+                variant="outlined"
+                density="comfortable"
+                class="mb-4"
+              ></v-text-field>
 
               <v-text-field
                 v-model="email"
@@ -47,32 +55,27 @@
                 type="password"
                 variant="outlined"
                 density="comfortable"
-                class="mb-6"
+                class="mb-4"
               ></v-text-field>
+
               <v-text-field
-                v-model="ConfirmPassword"
-                label=" Confirm Password"
+                v-model="confirmPassword"
+                label="Confirm Password"
                 type="password"
                 variant="outlined"
                 density="comfortable"
                 class="mb-6"
               ></v-text-field>
 
-
               <v-btn
                 color="brown"
                 block
                 large
                 class="mb-4"
-                @click="login"
-                href="/user-dashboard"
+                @click="register"
               >
                 Sign Up
               </v-btn>
-
-
-
-
 
               <v-spacer></v-spacer>
               <v-spacer></v-spacer>
@@ -91,14 +94,49 @@
 
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
+import api from "../axios"; // 👈 import axios instance
 
+const name = ref("");
 const email = ref("");
 const password = ref("");
+const confirmPassword = ref("");
+const router = useRouter();
 
-const login = () => {
-  console.log("Login clicked:", email.value, password.value);
+const register = async () => {
+  try {
+    const response = await api.post("/register", {
+      name: name.value,
+      email: email.value,
+      password: password.value,
+      password_confirmation: confirmPassword.value,
+    });
+
+    // save user to localStorage
+    localStorage.setItem("user", JSON.stringify(response.data.user));
+
+    console.log("Registration successful:", response.data);
+
+    router.push("/user-dashboard");
+  } catch (error) {
+    console.error("Full error:", error);
+
+    if (error.response) {
+      console.error("Error response data:", error.response.data);
+      alert(JSON.stringify(error.response.data, null, 2));
+    } else {
+      alert("Unexpected error: " + error.message);
+    }
+  }
 };
 </script>
+
+
+
+
+
+
+
 
 <style scoped>
 .contact-side {
@@ -109,18 +147,19 @@ const login = () => {
   border: 2px solid #2196f3; /* Blue outline */
   border-radius: 12px;
   width: 5000px;
-  height: 500px
+  height: 550px;
 }
 
-.colr{
-    color:#000
+.colr {
+  color: #000;
 }
 
 a {
   text-decoration: none;
   color: #000;
 }
-.coll{
-    color:bisque;
+
+.coll {
+  color: bisque;
 }
 </style>

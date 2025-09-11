@@ -58,7 +58,7 @@
                 block
                 large
                 class="mb-4"
-                @click="login"
+                
                 href="/user-dashboard"
               >
                 Log In
@@ -84,15 +84,42 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref } from "vue"
+import { useRouter } from "vue-router"
+import axios from "axios"
 
-const email = ref("");
-const password = ref("");
+const router = useRouter()
 
-const login = () => {
-  console.log("Login clicked:", email.value, password.value);
-};
+const email = ref("")
+const password = ref("")
+const loading = ref(false)
+const error = ref("")
+
+const login = async () => {
+  loading.value = true
+  error.value = ""
+
+  try {
+    const { data } = await axios.post("/login", {
+      email: email.value,
+      password: password.value,
+    })
+
+    // save token & user
+    localStorage.setItem("token", data.token)
+    localStorage.setItem("user", JSON.stringify(data.user))
+
+    router.push("/user-dashboard")
+  } catch (err) {
+    error.value =
+      err.response?.data?.message || "Login failed. Please try again."
+  } finally {
+    loading.value = false
+  }
+}
 </script>
+
+
 
 <style scoped>
 .contact-side {

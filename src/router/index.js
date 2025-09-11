@@ -13,6 +13,10 @@ import Apartments from '@/components/Apartments.vue'
 import UserDashboard from '@/components/UserDashboard.vue'
 import AboutUs from '@/components/AboutUs.vue'
 import ContactUs from '@/components/ContactUs.vue'
+import Cleaners from '@/components/Cleaners.vue'
+import Supplies from '@/components/Supplies.vue'
+import HouseManagers from '@/components/HouseManagers.vue'
+import Marketers from '@/components/Marketers.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -83,6 +87,26 @@ const router = createRouter({
   path: '/contact-us',
   name: 'contact-us',
   component: ContactUs
+},
+{
+  path: '/cleaners',
+  name: 'cleaners',
+  component: Cleaners
+},
+{
+  path: '/supplies',
+  name: 'supplies',
+  component: Supplies
+},
+{
+  path: '/house-managers',
+  name: 'house-managers',
+  component: HouseManagers
+},
+{
+  path: '/marketers',
+  name: 'marketers',
+  component: Marketers
 }
   ],
 })
